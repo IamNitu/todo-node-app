@@ -79,7 +79,7 @@ class _TodoPageBodyState extends State<_TodoPageBody> {
   @override
   void initState() {
     super.initState();
-    final initialPage = 2 - widget.controller.selectedTab.value.clamp(0, 2);
+    final initialPage = widget.controller.selectedTab.value.clamp(0, 2);
     _pageController = PageController(initialPage: initialPage);
     _searchController = TextEditingController(
       text: widget.controller.searchQuery.value,
@@ -89,7 +89,7 @@ class _TodoPageBodyState extends State<_TodoPageBody> {
 
   void _syncPageToTab(int index) {
     if (!_pageController.hasClients) return;
-    final page = 2 - index;
+    final page = index.clamp(0, 2);
     if (_pageController.page?.round() == page) return;
     _pageController.animateToPage(
       page,
@@ -167,14 +167,12 @@ class _TodoPageBodyState extends State<_TodoPageBody> {
                     constraints: const BoxConstraints(maxWidth: 720),
                     child: PageView(
                       controller: _pageController,
-                      onPageChanged: (page) {
-                        widget.controller.selectTab(2 - page);
-                      },
+                      onPageChanged: widget.controller.selectTab,
                       children: [
                         for (var page = 0; page < 3; page++)
                           _TodoTabPage(
                             controller: widget.controller,
-                            tabIndex: 2 - page,
+                            tabIndex: page,
                             onAdd: widget.onAdd,
                             onEdit: widget.onEdit,
                             onDelete: widget.onDelete,
